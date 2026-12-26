@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b9a99c" />
+  <title>A Little Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Quicksand:wght@500;600&family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="message.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Screen 1: Password -->
+    <section class="screen password-screen active" id="passwordScreen" aria-label="Password screen">
+      <div class="falling-layer" id="fallingLayer" aria-hidden="true"></div>
+      <div class="password-layout">
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <span>YOUR<br>PHOTO</span>
+            <!-- Change the file name in src to use another picture. If it is missing, "YOUR PHOTO" shows instead. -->
+            <img src="photos/TM-17.JPG" alt="Our photo" onerror="this.remove()">
+          </div>
+        </div>
+
+        <div class="keypad-panel">
+          <h1 class="password-heading">ໃສ່ລະຫັດຂອງເຮົາ</h1>
+          <div class="password-dots" id="passwordDots" aria-label="Six digit password">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="rotary" id="rotaryDial"></div>
+          <div class="dial-actions" id="keypad">
+            <button type="button" data-key="clear">Clear</button>
+            <button type="button" data-key="enter">Enter</button>
+          </div>
+          <p class="password-hint" id="passwordHint">A little surprise is waiting for you ♡</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Birthday greeting -->
+    <section class="screen greeting-screen" id="greetingScreen" aria-label="Birthday greeting">
+      <div class="greeting-content">
+        <p class="birthday-date" id="birthdayDate">05-01-2003</p>
+        <h2>Happy Birthday My Love ♡<span id="birthdayName"></span></h2>
+        <p class="greeting-subtitle">I hope this little gift will make you happy</p>
+      </div>
+      <div class="corner-decoration gift-decoration" aria-hidden="true">
+        <span class="deco-shadow"></span>
+        <div class="deco-float">
+          <svg viewBox="16 26 196 188" focusable="false">
+            <defs>
+              <linearGradient id="giftFront" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffdbe7"/><stop offset="1" stop-color="#f6a5c0"/>
+              </linearGradient>
+              <linearGradient id="giftSide" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ee94b2"/><stop offset="1" stop-color="#d06f94"/>
+              </linearGradient>
+              <linearGradient id="giftTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0f5"/><stop offset="1" stop-color="#ffc4d8"/>
+              </linearGradient>
+              <linearGradient id="giftGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#eac57a"/>
+                <stop offset=".7" stop-color="#fbe5ac"/><stop offset="1" stop-color="#bd8e45"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Box -->
+            <path d="M35 100 L140 112 V205 L35 186 Z" fill="url(#giftFront)"/>
+            <path d="M140 112 L190 92 V180 L140 205 Z" fill="url(#giftSide)"/>
+            <path d="M35 111 L140 124 L190 102 V112 L140 136 L35 122 Z" fill="#8d3458" opacity=".18"/>
+            <path d="M76 116 L96 119 V197 L76 193.5 Z" fill="url(#giftGold)"/>
+            <path d="M160 104 L171 100 V190 L160 195 Z" fill="url(#giftGold)" opacity=".85"/>
+            <path d="M42 108 L54 110 V188 L42 186 Z" fill="#fff" opacity=".28"/>
+
+            <!-- Lid -->
+            <path d="M28 86 L143 99 V125 L28 111 Z" fill="url(#giftFront)"/>
+            <path d="M143 99 L200 77 V102 L143 125 Z" fill="url(#giftSide)"/>
+            <path d="M28 86 L85 64 L200 77 L143 99 Z" fill="url(#giftTop)"/>
+            <path d="M28 86 L143 99 L200 77" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"/>
+            <path d="M51 77 L62.5 73 L177 86 L166 90 Z" fill="url(#giftGold)"/>
+            <path d="M76 91.4 L133 69.4 L153 71.7 L96 93.7 Z" fill="url(#giftGold)"/>
+            <path d="M76 91.4 L96 93.7 V119.3 L76 117 Z" fill="url(#giftGold)"/>
+            <path d="M166 90 L177 86 V111.5 L166 116 Z" fill="url(#giftGold)" opacity=".9"/>
+
+            <!-- Bow -->
+            <g stroke="#b98a42" stroke-width=".8" stroke-linejoin="round">
+              <path d="M110 80 C98 92 86 96 70 98 L79 103 L75 112 C93 107 108 96 118 85 Z" fill="url(#giftGold)"/>
+              <path d="M118 80 C130 92 144 96 160 96 L151 102 L156 111 C138 108 122 97 110 85 Z" fill="url(#giftGold)"/>
+              <path d="M114 80 C92 42 52 36 57 60 C61 80 90 85 114 80 Z" fill="url(#giftGold)"/>
+              <path d="M114 80 C132 36 177 32 173 57 C170 78 138 85 114 80 Z" fill="url(#giftGold)"/>
+              <path d="M108 76 C92 56 68 50 70 63 C73 73 92 77 108 76 Z" fill="#b8863c" opacity=".55"/>
+              <path d="M120 76 C134 52 162 46 160 60 C156 72 136 77 120 76 Z" fill="#b8863c" opacity=".55"/>
+              <ellipse cx="114" cy="79" rx="11" ry="9" fill="url(#giftGold)"/>
+            </g>
+            <ellipse cx="110" cy="75.5" rx="4" ry="2.2" fill="#fff" opacity=".7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="corner-decoration balloon-decoration" aria-hidden="true">
+        <div class="deco-float">
+          <svg viewBox="8 2 184 316" focusable="false">
+            <defs>
+              <radialGradient id="balloonPink" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#ffe3ee"/><stop offset=".45" stop-color="#f797ba"/><stop offset="1" stop-color="#cc5585"/>
+              </radialGradient>
+              <radialGradient id="balloonPurple" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#eee3ff"/><stop offset=".45" stop-color="#b59ae8"/><stop offset="1" stop-color="#7457b4"/>
+              </radialGradient>
+              <radialGradient id="balloonGold" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#fff8da"/><stop offset=".45" stop-color="#e8c270"/><stop offset="1" stop-color="#a87a32"/>
+              </radialGradient>
+              <radialGradient id="balloonWhite" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f7f1f3"/><stop offset="1" stop-color="#cbbcc5"/>
+              </radialGradient>
+              <path id="balloonShape" d="M0 40 C-20 32 -34 14 -34 -6 C-34 -29 -19 -42 0 -42 C19 -42 34 -29 34 -6 C34 14 20 32 0 40 Z M-5 46 L0 39 L5 46 Z"/>
+              <g id="balloonShine">
+                <ellipse cx="-15" cy="-21" rx="7" ry="12" transform="rotate(35 -15 -21)" fill="#fff" opacity=".65"/>
+                <circle cx="-23" cy="-5" r="2.5" fill="#fff" opacity=".55"/>
+              </g>
+            </defs>
+
+            <g class="balloon b1">
+              <path class="balloon-string" d="M58 112 C50 170 108 205 100 258"/>
+              <use href="#balloonShape" x="58" y="66" fill="url(#balloonWhite)"/>
+              <use href="#balloonShine" x="58" y="66"/>
+            </g>
+            <g class="balloon b2">
+              <path class="balloon-string" d="M140 106 C150 165 92 200 100 258"/>
+              <use href="#balloonShape" x="140" y="60" fill="url(#balloonPurple)"/>
+              <use href="#balloonShine" x="140" y="60"/>
+            </g>
+            <g class="balloon b3">
+              <path class="balloon-string" d="M101 92 C118 150 88 200 100 258"/>
+              <use href="#balloonShape" x="101" y="46" fill="url(#balloonGold)"/>
+              <use href="#balloonShine" x="101" y="46"/>
+            </g>
+            <g class="balloon b4">
+              <path class="balloon-string" d="M48 176 C50 215 100 220 100 258"/>
+              <use href="#balloonShape" x="48" y="130" fill="url(#balloonPurple)"/>
+              <use href="#balloonShine" x="48" y="130"/>
+            </g>
+            <g class="balloon b5">
+              <path class="balloon-string" d="M153 172 C150 215 98 220 100 258"/>
+              <use href="#balloonShape" x="153" y="126" fill="url(#balloonGold)"/>
+              <use href="#balloonShine" x="153" y="126"/>
+            </g>
+            <g class="balloon b6">
+              <path class="balloon-string" d="M100 162 C86 200 112 225 100 258"/>
+              <use href="#balloonShape" x="100" y="116" fill="url(#balloonPink)"/>
+              <use href="#balloonShine" x="100" y="116"/>
+            </g>
+
+            <!-- Hanging ribbons -->
+            <path class="balloon-string" d="M100 258 C86 275 108 288 92 314"/>
+            <path class="balloon-string" d="M100 258 C116 274 96 290 112 310"/>
+            <path d="M100 258 C86 244 76 254 82 262 C88 268 96 263 100 258 C104 263 112 268 118 262 C124 254 114 244 100 258 Z" fill="url(#balloonGold)"/>
+            <circle cx="100" cy="258" r="4.5" fill="url(#balloonGold)"/>
+          </svg>
+        </div>
+      </div>
+      <button class="text-link continue-link" id="openGifts" type="button">Click here</button>
+    </section>
+
+    <!-- Screen 3: Gift choices -->
+    <section class="screen gifts-screen" id="giftsScreen" aria-label="Birthday gifts">
+      <h2 class="gifts-title">These are for you</h2>
+      <div class="gift-grid">
+        <button class="gift-choice" type="button" data-gift="cake">
+          <span class="gift-art cake-art" aria-hidden="true">
+            <!-- Cake SVG: number 24 -->
+            <svg class="gift-svg" viewBox="0 0 240 240" focusable="false">
+              <defs>
+                <linearGradient id="cakeFrost" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="220" y2="190">
+                  <stop offset="0" stop-color="#ffe1ec"/><stop offset=".5" stop-color="#ffb3cd"/><stop offset="1" stop-color="#ee86ad"/>
+                </linearGradient>
+                <linearGradient id="cakePlate" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff6da"/><stop offset=".5" stop-color="#e9c474"/><stop offset="1" stop-color="#a87b35"/>
+                </linearGradient>
+                <linearGradient id="cakeBerry" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff7d8c"/><stop offset=".55" stop-color="#e23350"/><stop offset="1" stop-color="#a81535"/>
+                </linearGradient>
+                <radialGradient id="cakeFlame" cx=".5" cy=".7" r=".65">
+                  <stop offset="0" stop-color="#fffbe2"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff7a2f"/>
+                </radialGradient>
+                <radialGradient id="cakeHalo">
+                  <stop offset="0" stop-color="#ffe39a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Centre lines of the digits 2 and 4 -->
+                <path id="cakeDigits" d="M32 96 C32 62 100 60 100 95 C100 120 64 136 36 172 L102 172 M180 76 L136 144 L210 144 M182 76 L182 174"/>
+                <g id="cakeStrawberry">
+                  <path d="M0 13 C-9 8 -13 0 -11 -5 C-8 -11 -2 -9 0 -7 C2 -9 8 -11 11 -5 C13 0 9 8 0 13 Z" fill="url(#cakeBerry)"/>
+                  <path d="M0 -7 L-8 -11 L-2 -10 L0 -15 L2 -10 L8 -11 Z" fill="#6fae6a"/>
+                  <g fill="#ffe3a1"><circle cx="-5" cy="-2" r=".9"/><circle cx="3" cy="0" r=".9"/><circle cx="-2" cy="5" r=".9"/><circle cx="6" cy="-4" r=".9"/></g>
+                  <ellipse cx="-5" cy="-5" rx="3" ry="1.8" fill="#fff" opacity=".55"/>
+                </g>
+              </defs>
+
+              <!-- Gold cake board -->
+              <ellipse cx="120" cy="208" rx="114" ry="24" fill="url(#cakePlate)"/>
+              <ellipse cx="120" cy="203" rx="114" ry="23" fill="#fff3d0"/>
+              <ellipse cx="120" cy="203" rx="104" ry="19" fill="#f3d595" opacity=".6"/>
+
+              <!-- Sponge, cream and frosting layers stacked for depth -->
+              <g fill="none" stroke-width="33" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#cakeDigits" y="24" stroke="#a96d43"/>
+                <use href="#cakeDigits" y="21" stroke="#c48653"/>
+                <use href="#cakeDigits" y="18" stroke="#dca269"/>
+                <use href="#cakeDigits" y="15" stroke="#e9b57a"/>
+                <use href="#cakeDigits" y="12" stroke="#fff0d6"/>
+                <use href="#cakeDigits" y="10" stroke="#fff6e6"/>
+                <use href="#cakeDigits" y="8" stroke="#dca269"/>
+                <use href="#cakeDigits" y="6" stroke="#efc08a"/>
+                <use href="#cakeDigits" y="3" stroke="#d96f97"/>
+                <use href="#cakeDigits" stroke="url(#cakeFrost)"/>
+                <!-- Piped cream dots -->
+                <use href="#cakeDigits" y="-1" stroke="#fff6e8" stroke-width="12" stroke-dasharray="0 19"/>
+                <use href="#cakeDigits" y="-3" stroke="#fff" stroke-width="5" stroke-dasharray="0 19"/>
+              </g>
+
+              <!-- Candles -->
+              <g transform="translate(66 68)">
+                <circle cy="-46" r="19" fill="url(#cakeHalo)" class="cake-halo"/>
+                <rect x="-5" y="-34" width="10" height="36" rx="3" fill="#fff3dc"/>
+                <path d="M-5 -26 L5 -32 V-25 L-5 -19 Z M-5 -12 L5 -18 V-11 L-5 -5 Z" fill="#c9a4ee"/>
+                <path d="M0 -34 V-39" stroke="#5a3b2e" stroke-width="1.5"/>
+                <path class="cake-flame" d="M0 -58 C8 -48 8 -38 0 -38 C-8 -38 -8 -48 0 -58 Z" fill="url(#cakeFlame)"/>
+              </g>
+              <g transform="translate(182 66)">
+                <circle cy="-46" r="19" fill="url(#cakeHalo)" class="cake-halo"/>
+                <rect x="-5" y="-34" width="10" height="36" rx="3" fill="#fff3dc"/>
+                <path d="M-5 -26 L5 -32 V-25 L-5 -19 Z M-5 -12 L5 -18 V-11 L-5 -5 Z" fill="#e9bd62"/>
+                <path d="M0 -34 V-39" stroke="#5a3b2e" stroke-width="1.5"/>
+                <path class="cake-flame cake-flame-late" d="M0 -58 C8 -48 8 -38 0 -38 C-8 -38 -8 -48 0 -58 Z" fill="url(#cakeFlame)"/>
+              </g>
+
+              <!-- Strawberries and gold pearls -->
+              <use href="#cakeStrawberry" x="36" y="86"/>
+              <use href="#cakeStrawberry" x="94" y="84"/>
+              <use href="#cakeStrawberry" x="62" y="139"/>
+              <use href="#cakeStrawberry" x="100" y="168"/>
+              <use href="#cakeStrawberry" x="138" y="140"/>
+              <use href="#cakeStrawberry" x="208" y="140"/>
+              <use href="#cakeStrawberry" x="182" y="170"/>
+              <g fill="#e8bd62" stroke="#fff1c4" stroke-width="1.2">
+                <circle cx="84" cy="70" r="3.5"/><circle cx="82" cy="123" r="3.5"/><circle cx="46" cy="170" r="3.5"/>
+                <circle cx="158" cy="108" r="3.5"/><circle cx="182" cy="110" r="3.5"/><circle cx="165" cy="146" r="3.5"/>
+              </g>
+            </svg>
+          </span>
+          <span class="gift-name">Cake</span>
+          <!-- <span class="gift-action">Click Here</span> -->
+        </button>
+        <button class="gift-choice" type="button" data-gift="flower">
+          <span class="gift-art flower-art" aria-hidden="true">
+            <!-- Camera SVG (Memories) -->
+            <svg class="gift-svg" viewBox="0 0 240 240" focusable="false">
+              <defs>
+                <linearGradient id="camBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffdce8"/><stop offset=".55" stop-color="#f7a9c4"/><stop offset="1" stop-color="#d9739a"/>
+                </linearGradient>
+                <linearGradient id="camTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f3dfe6"/>
+                </linearGradient>
+                <linearGradient id="camGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff3c8"/><stop offset=".5" stop-color="#e8bd62"/><stop offset="1" stop-color="#a97930"/>
+                </linearGradient>
+                <radialGradient id="camLens" cx=".38" cy=".34" r=".75">
+                  <stop offset="0" stop-color="#cdb6f5"/><stop offset=".45" stop-color="#6d4fa8"/><stop offset="1" stop-color="#2b1b47"/>
+                </radialGradient>
+                <g id="camFlower">
+                  <g><circle cy="-8" r="7"/><circle cx="7.6" cy="-2.5" r="7"/><circle cx="4.7" cy="6.5" r="7"/><circle cx="-4.7" cy="6.5" r="7"/><circle cx="-7.6" cy="-2.5" r="7"/></g>
+                  <circle r="4.6" fill="url(#camGold)"/>
+                </g>
+              </defs>
+
+              <!-- Instant photo sliding out of the top -->
+              <g class="mail-letter">
+                <rect x="76" y="50" width="88" height="90" rx="5" fill="#fff" stroke="url(#camGold)" stroke-width="2"/>
+                <rect x="83" y="57" width="74" height="54" rx="3" fill="#e6dcff"/>
+                <path d="M120 100 C100 87 101 70 111 70 C116 70 119 73 120 77 C121 73 124 70 129 70 C139 70 140 87 120 100 Z" fill="#f584ae"/>
+              </g>
+
+              <!-- Camera top and shutter buttons -->
+              <rect x="42" y="82" width="26" height="16" rx="5" fill="url(#camGold)"/>
+              <path d="M30 112 Q30 92 50 92 H190 Q210 92 210 112 V128 H30 Z" fill="url(#camTop)" stroke="url(#camGold)" stroke-width="2.5"/>
+
+              <!-- Body with a darker edge underneath for depth -->
+              <rect x="26" y="120" width="188" height="92" rx="22" fill="#b9567e"/>
+              <rect x="26" y="112" width="188" height="92" rx="22" fill="url(#camBody)"/>
+              <rect x="26" y="136" width="188" height="10" fill="url(#camGold)"/>
+              <path d="M38 124 Q44 118 56 118 H100" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Flash and viewfinder -->
+              <rect x="160" y="100" width="34" height="17" rx="5" fill="#fff8d8" stroke="url(#camGold)" stroke-width="2.5"/>
+              <rect x="50" y="102" width="22" height="14" rx="4" fill="#4a3170" stroke="url(#camGold)" stroke-width="2.5"/>
+
+              <!-- Lens -->
+              <circle cx="120" cy="164" r="47" fill="#b9567e" opacity=".35"/>
+              <circle cx="120" cy="158" r="46" fill="url(#camGold)"/>
+              <circle cx="120" cy="158" r="37" fill="#fff6ec"/>
+              <circle cx="120" cy="158" r="30" fill="url(#camLens)"/>
+              <circle cx="120" cy="158" r="14" fill="#1d1233"/>
+              <ellipse cx="108" cy="145" rx="10" ry="6" transform="rotate(-38 108 145)" fill="#fff" opacity=".8"/>
+              <circle cx="132" cy="170" r="4" fill="#fff" opacity=".6"/>
+
+              <!-- Gold bow -->
+              <g fill="url(#camGold)" stroke="#a97930" stroke-width=".8" stroke-linejoin="round">
+                <path d="M183 188 C178 200 170 208 160 216 L169 216 L171 224 C179 212 186 202 189 192 Z"/>
+                <path d="M189 188 C193 200 202 208 212 214 L203 215 L202 223 C194 213 186 202 182 192 Z"/>
+                <path d="M186 188 C168 166 146 172 153 187 C159 200 175 197 186 188 Z"/>
+                <path d="M186 188 C204 166 226 172 219 187 C213 200 197 197 186 188 Z"/>
+                <ellipse cx="186" cy="188" rx="8" ry="7"/>
+              </g>
+
+              <!-- Little flowers -->
+              <g class="flower-sway flower-sway-b">
+                <use href="#camFlower" x="36" y="196" fill="#fbeef1"/>
+                <use href="#camFlower" x="56" y="210" fill="#b28ae6"/>
+                <use href="#camFlower" x="28" y="214" fill="#f584ae"/>
+              </g>
+            </svg>
+          </span>
+          <span class="gift-name">Memories</span>
+          <!-- <span class="gift-action">Click Here</span> -->
+        </button>
+        <button class="gift-choice" type="button" data-gift="message">
+          <span class="gift-art message-art" aria-hidden="true">
+            <!-- Message envelope SVG -->
+            <svg class="gift-svg" viewBox="0 0 240 240" focusable="false">
+              <defs>
+                <linearGradient id="mailBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e8cfa6"/><stop offset="1" stop-color="#c9a574"/>
+                </linearGradient>
+                <linearGradient id="mailSide" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff5e0"/><stop offset="1" stop-color="#ead2a8"/>
+                </linearGradient>
+                <linearGradient id="mailFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fffaee"/><stop offset="1" stop-color="#f1ddb8"/>
+                </linearGradient>
+                <linearGradient id="mailGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff3c8"/><stop offset=".5" stop-color="#e6b95c"/><stop offset="1" stop-color="#a3732c"/>
+                </linearGradient>
+                <radialGradient id="mailHeart" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#ff8f9b"/><stop offset=".55" stop-color="#e02f4c"/><stop offset="1" stop-color="#96102c"/>
+                </radialGradient>
+                <path id="mailHeartShape" d="M0 20 C-30 2 -28 -20 -13 -20 C-6 -20 -1 -15 0 -10 C1 -15 6 -20 13 -20 C28 -20 30 2 0 20 Z"/>
+              </defs>
+
+              <!-- Open flap and envelope back -->
+              <path d="M26 106 L120 34 L214 106 Z" fill="url(#mailBack)" stroke="url(#mailGold)" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="26" y="104" width="188" height="108" rx="8" fill="url(#mailBack)"/>
+
+              <!-- Letter sliding out -->
+              <g class="mail-letter">
+                <rect x="46" y="80" width="148" height="112" rx="7" fill="#fffdf9" stroke="url(#mailGold)" stroke-width="2.5"/>
+                <rect x="53" y="87" width="134" height="98" rx="4" fill="none" stroke="#f2b9c9" stroke-width="1"/>
+                <use href="#mailHeartShape" transform="translate(120 103) scale(.4)" fill="url(#mailHeart)"/>
+                <g stroke="#c9a9b4" stroke-width="3.5" stroke-linecap="round">
+                  <path d="M72 122 H168 M80 135 H160 M72 148 H168"/>
+                </g>
+              </g>
+
+              <!-- Front pocket -->
+              <path d="M26 106 L120 166 L26 212 Z M214 106 L120 166 L214 212 Z" fill="url(#mailSide)"/>
+              <path d="M26 212 L106 154 Q120 145 134 154 L214 212 Q214 214 206 214 H34 Q26 214 26 212 Z" fill="url(#mailFront)"/>
+              <path d="M26 106 L120 166 L214 106 M26 212 L106 154 Q120 145 134 154 L214 212" fill="none" stroke="url(#mailGold)" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- Heart seal -->
+              <g class="mail-seal">
+                <use href="#mailHeartShape" transform="translate(120 170) scale(1.05)" fill="url(#mailHeart)" stroke="url(#mailGold)" stroke-width="3"/>
+                <ellipse cx="108" cy="159" rx="6" ry="4" transform="rotate(-35 108 159)" fill="#fff" opacity=".55"/>
+              </g>
+            </svg>
+          </span>
+          <span class="gift-name">Message</span>
+          <!-- <span class="gift-action">Click Here</span> -->
+        </button>
+      </div>
+      <button class="back-link" id="backToGreeting" type="button">← Back</button>
+    </section>
+    <!-- Screen 4: Birthday message (opens from the Message gift) -->
+    <section class="screen message-screen" id="messageScreen" aria-label="Birthday message">
+      <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+      <div class="letter-scroll" id="letterScroll">
+        <div class="letter-wrap">
+          <article class="letter-card">
+            <svg class="corner-heart top-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.5 2 13 2 8.8 2 5.6 4.4 3.5 7.2 3.5c2 0 3.8 1.1 4.8 2.9 1-1.8 2.8-2.9 4.8-2.9C19.6 3.5 22 5.6 22 8.8 22 13 19 16.5 12 21Z"/></svg>
+            <svg class="corner-heart top-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.5 2 13 2 8.8 2 5.6 4.4 3.5 7.2 3.5c2 0 3.8 1.1 4.8 2.9 1-1.8 2.8-2.9 4.8-2.9C19.6 3.5 22 5.6 22 8.8 22 13 19 16.5 12 21Z"/></svg>
+            <svg class="corner-heart bottom-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.5 2 13 2 8.8 2 5.6 4.4 3.5 7.2 3.5c2 0 3.8 1.1 4.8 2.9 1-1.8 2.8-2.9 4.8-2.9C19.6 3.5 22 5.6 22 8.8 22 13 19 16.5 12 21Z"/></svg>
+
+            <div class="photo-gallery" id="photoGallery"></div>
+
+            <div class="love-letter">
+              <h2 id="letterTitle"></h2>
+              <div class="letter-divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21C5 16.5 2 13 2 8.8 2 5.6 4.4 3.5 7.2 3.5c2 0 3.8 1.1 4.8 2.9 1-1.8 2.8-2.9 4.8-2.9C19.6 3.5 22 5.6 22 8.8 22 13 19 16.5 12 21Z"/></svg></div>
+              <p class="letter-recipient" id="letterRecipient"></p>
+              <div id="letterBody"></div>
+              <div class="letter-signature">
+                <p id="letterClosing"></p>
+                <p class="letter-sender" id="letterSender"></p>
+              </div>
+            </div>
+          </article>
+          <div class="letter-sparkles" id="letterSparkles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <button class="round-back" id="backToGifts" type="button" aria-label="Back to gifts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5 M11 5 L4 12 L11 19"/></svg>
+      </button>
+    </section>
+    <!-- Screen 5: Flower photo gallery (opens from the Flower gift) -->
+    <section class="screen flower-screen" id="flowerScreen" aria-label="Flower photo gallery">
+      <div class="flower-hearts" id="flowerHearts" aria-hidden="true"></div>
+
+      <div class="flower-scroll" id="flowerScroll">
+        <div class="flower-wrap">
+          <div class="flower-card">
+            <h2 class="flower-title">Our Photo Memories</h2>
+            <p class="flower-subtitle" id="flowerSubtitle"></p>
+            <div class="flower-grid" id="flowerGrid"></div>
+            <p class="flower-notice" id="flowerNotice" role="status"></p>
+          </div>
+          <div class="flower-sparkles" id="flowerSparkles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <input type="file" id="flowerFile" accept="image/*" hidden>
+      <button class="round-back" id="flowerBack" type="button" aria-label="Back to gifts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5 M11 5 L4 12 L11 19"/></svg>
+      </button>
+    </section>
+  </main>
+
+  <div class="lightbox" id="flowerLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <figure>
+      <img id="flowerLargeImage" alt="">
+      <figcaption id="flowerLargeCaption"></figcaption>
+    </figure>
+    <button class="flower-close" id="flowerClose" type="button" aria-label="Close">&times;</button>
+    <button class="flower-prev" id="flowerPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <button class="flower-next" id="flowerNext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <figure>
+      <img id="lightboxImage" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button id="lightboxClose" type="button" aria-label="Close">&times;</button>
+    <button id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <button id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <div class="modal" id="giftModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+      <div class="modal-emoji" id="modalEmoji">🎂</div>
+      <h2 id="modalTitle">A sweet treat for you!</h2>
+      <p id="modalMessage">Wishing you a day as lovely as you are.</p>
+      <button class="modal-ok" id="modalOk" type="button">Thank you ♡</button>
+    </div>
+  </div>
+
+  <!-- Cake celebration (opens when the Cake gift is clicked) -->
+  <div class="cake-scene" id="cakeScene" role="dialog" aria-modal="true" aria-label="Happy birthday my love" aria-hidden="true">
+    <button class="cake-scene-close" id="closeCakeScene" type="button" aria-label="Close">×</button>
+    <div class="cake-scene-confetti" id="cakeConfetti" aria-hidden="true"></div>
+    <div class="cake-scene-body">
+      <div class="letter-balloons" id="letterBalloons" aria-hidden="true"></div>
+
+      <svg class="party-cake" viewBox="0 -44 240 280" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="bigFrost" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="220" y2="190">
+            <stop offset="0" stop-color="#ffe6ef"/><stop offset=".5" stop-color="#ffb8d0"/><stop offset="1" stop-color="#ee86ad"/>
+          </linearGradient>
+          <linearGradient id="bigPlate" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff6da"/><stop offset=".5" stop-color="#e9c474"/><stop offset="1" stop-color="#a87b35"/>
+          </linearGradient>
+          <linearGradient id="bigBerryFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff7d8c"/><stop offset=".55" stop-color="#e23350"/><stop offset="1" stop-color="#a81535"/>
+          </linearGradient>
+          <radialGradient id="bigPearl" cx=".35" cy=".3" r=".75">
+            <stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#eec56a"/><stop offset="1" stop-color="#9d7028"/>
+          </radialGradient>
+          <radialGradient id="bigFlameFill" cx=".5" cy=".7" r=".65">
+            <stop offset="0" stop-color="#fffbe2"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff7a2f"/>
+          </radialGradient>
+          <radialGradient id="bigHalo">
+            <stop offset="0" stop-color="#ffe39a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe39a" stop-opacity="0"/>
+          </radialGradient>
+          <path id="bigDigits" d="M32 96 C32 62 100 60 100 95 C100 120 64 136 36 172 L102 172 M180 76 L136 144 L210 144 M182 76 L182 174"/>
+          <g id="bigBerry">
+            <ellipse cy="12" rx="12" ry="4" fill="#8c2f52" opacity=".25"/>
+            <path d="M0 13 C-9 8 -13 0 -11 -5 C-8 -11 -2 -9 0 -7 C2 -9 8 -11 11 -5 C13 0 9 8 0 13 Z" fill="url(#bigBerryFill)"/>
+            <path d="M0 -7 L-8 -11 L-2 -10 L0 -15 L2 -10 L8 -11 Z" fill="#5f9f5c"/>
+            <g fill="#ffe3a1"><circle cx="-5" cy="-2" r=".9"/><circle cx="3" cy="0" r=".9"/><circle cx="-2" cy="5" r=".9"/><circle cx="6" cy="-4" r=".9"/></g>
+            <ellipse cx="-5" cy="-5" rx="3" ry="1.8" fill="#fff" opacity=".6"/>
+          </g>
+        </defs>
+
+        <!-- Gold cake board -->
+        <ellipse cx="120" cy="214" rx="116" ry="22" fill="url(#bigPlate)"/>
+        <ellipse cx="120" cy="209" rx="116" ry="21" fill="#fff3d0"/>
+        <ellipse cx="120" cy="210" rx="102" ry="16" fill="#c9974a" opacity=".25"/>
+
+        <!-- Stacked layers: sponge, cream, jam -->
+        <g fill="none" stroke-width="35" stroke-linecap="round" stroke-linejoin="round">
+            <use href="#bigDigits" y="34" stroke="#96582f"/>
+            <use href="#bigDigits" y="32" stroke="#b77843"/>
+            <use href="#bigDigits" y="30" stroke="#cf9258"/>
+            <use href="#bigDigits" y="28" stroke="#dfa66a"/>
+            <use href="#bigDigits" y="26" stroke="#e9b57a"/>
+            <use href="#bigDigits" y="24" stroke="#f6dfc0"/>
+            <use href="#bigDigits" y="22" stroke="#fff3dc"/>
+            <use href="#bigDigits" y="20" stroke="#c9855a"/>
+            <use href="#bigDigits" y="18" stroke="#dfa66a"/>
+            <use href="#bigDigits" y="16" stroke="#efc08a"/>
+            <use href="#bigDigits" y="14" stroke="#c93a58"/>
+            <use href="#bigDigits" y="12" stroke="#fff3dc"/>
+            <use href="#bigDigits" y="10" stroke="#cd8f55"/>
+            <use href="#bigDigits" y="8" stroke="#e9b57a"/>
+            <use href="#bigDigits" y="6" stroke="#f5ca94"/>
+            <!-- Pink frosting with a scalloped edge -->
+            <use href="#bigDigits" y="4" stroke="#e57ba3"/>
+            <use href="#bigDigits" y="5" stroke="#e57ba3" stroke-width="37" stroke-dasharray="0 12"/>
+            <use href="#bigDigits" y="1" stroke="#ffa9c6" stroke-width="37" stroke-dasharray="0 12"/>
+            <use href="#bigDigits" stroke="url(#bigFrost)"/>
+            <!-- Piped cream -->
+            <use href="#bigDigits" stroke="#fff6e8" stroke-width="14" stroke-dasharray="0 18"/>
+            <use href="#bigDigits" y="-3" stroke="#fff" stroke-width="7" stroke-dasharray="0 18"/>
+        </g>
+
+        <!-- Candles -->
+        <g transform="translate(66 66)">
+          <rect x="-6" y="-44" width="12" height="48" rx="3" fill="#fff6e6"/>
+          <path d="M-6 -36 L6 -43 V-35 L-6 -28 Z M-6 -20 L6 -27 V-19 L-6 -12 Z M-6 -4 L6 -11 V-3 L-6 4 Z" fill="#c9a4ee"/>
+          <rect x="2" y="-44" width="4" height="48" fill="#7a4a30" opacity=".14"/>
+          <path d="M0 -44 V-50" stroke="#5a3b2e" stroke-width="2" stroke-linecap="round"/>
+          <g class="big-flame">
+            <circle cy="-61" r="24" fill="url(#bigHalo)" class="cake-halo"/>
+            <path class="cake-flame" d="M0 -76 C10 -64 10 -50 0 -50 C-10 -50 -10 -64 0 -76 Z" fill="url(#bigFlameFill)"/>
+          </g>
+          <path class="big-smoke" d="M0 -52 C-9 -62 9 -70 0 -80 C-8 -89 6 -94 1 -102" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(182 64)">
+          <rect x="-6" y="-44" width="12" height="48" rx="3" fill="#fff6e6"/>
+          <path d="M-6 -36 L6 -43 V-35 L-6 -28 Z M-6 -20 L6 -27 V-19 L-6 -12 Z M-6 -4 L6 -11 V-3 L-6 4 Z" fill="#e9bd62"/>
+          <rect x="2" y="-44" width="4" height="48" fill="#7a4a30" opacity=".14"/>
+          <path d="M0 -44 V-50" stroke="#5a3b2e" stroke-width="2" stroke-linecap="round"/>
+          <g class="big-flame">
+            <circle cy="-61" r="24" fill="url(#bigHalo)" class="cake-halo"/>
+            <path class="cake-flame cake-flame-late" d="M0 -76 C10 -64 10 -50 0 -50 C-10 -50 -10 -64 0 -76 Z" fill="url(#bigFlameFill)"/>
+          </g>
+          <path class="big-smoke cake-flame-late" d="M0 -52 C-9 -62 9 -70 0 -80 C-8 -89 6 -94 1 -102" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Strawberries and gold pearls -->
+        <use href="#bigBerry" x="38" y="86"/>
+        <use href="#bigBerry" x="96" y="86"/>
+        <use href="#bigBerry" x="64" y="140"/>
+        <use href="#bigBerry" x="96" y="171"/>
+        <use href="#bigBerry" x="137" y="141"/>
+        <use href="#bigBerry" x="208" y="142"/>
+        <use href="#bigBerry" x="181" y="171"/>
+        <use href="#bigBerry" x="181" y="108"/>
+        <g fill="url(#bigPearl)">
+          <circle cx="82" cy="71" r="4"/>
+          <circle cx="48" cy="71" r="4"/>
+          <circle cx="84" cy="123" r="4"/>
+          <circle cx="48" cy="157" r="4"/>
+          <circle cx="58" cy="173" r="4"/>
+          <circle cx="79" cy="172" r="4"/>
+          <circle cx="160" cy="108" r="4"/>
+          <circle cx="147" cy="126" r="4"/>
+          <circle cx="158" cy="144" r="4"/>
+          <circle cx="181" cy="89" r="4"/>
+          <circle cx="182" cy="130" r="4"/>
+          <circle cx="181" cy="152" r="4"/>
+        </g>
+      </svg>
+
+      <button class="cake-scene-blow" id="blowCandles" type="button">Blow out the candles &#127788;&#65039;</button>
+      <p class="cake-scene-message" id="cakeSceneMessage" aria-live="polite"></p>
+      <button class="cake-scene-ok" id="cakeSceneOk" type="button">Thank you ♡</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="message.js"></script>
+</body>
+</html>

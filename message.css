@@ -1,0 +1,92 @@
+/* Birthday Message page */
+.message-screen {
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd9e8 0%, #f6cfe4 40%, #dccdf8 100%);
+}
+.letter-scroll { position: relative; z-index: 1; display: flex; width: 100%; height: 100%; overflow: auto; padding: 16px 22px; }
+.letter-wrap { position: relative; width: 100%; max-width: 1010px; margin: auto; }
+.letter-card {
+  position: relative; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(20px, 4vw, 48px);
+  padding: clamp(18px, 2vw, 24px); border: 2px solid #ecd399; border-radius: 28px;
+  background: #fffaf2; box-shadow: 0 18px 45px rgba(125, 70, 125, .22), inset 0 0 0 6px #fff;
+}
+.corner-heart { position: absolute; width: 26px; height: 26px; fill: #f48fb1; }
+.corner-heart.top-left { top: 14px; left: 14px; transform: rotate(-20deg); }
+.corner-heart.top-right { top: 14px; right: 14px; fill: #c3a6f0; transform: rotate(20deg); }
+.corner-heart.bottom-left { bottom: 14px; left: 14px; fill: #e8c270; transform: rotate(15deg); }
+
+/* Polaroid gallery */
+.photo-gallery { position: relative; width: 100%; max-width: 430px; aspect-ratio: .85; justify-self: center; }
+.polaroid {
+  position: absolute; width: 45%; padding: 7px 7px 5px; border: 0; border-radius: 6px; cursor: pointer;
+  background: white; box-shadow: 0 8px 20px rgba(80, 40, 80, .25);
+  transform: rotate(var(--turn)); transition: transform .3s ease, box-shadow .3s ease;
+}
+.polaroid::before { /* washi tape */
+  content: ""; position: absolute; top: -8px; left: 32%; width: 36%; height: 16px;
+  background: rgba(232, 194, 112, .55); transform: rotate(-3deg);
+}
+.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid span { display: block; padding-top: 3px; color: #7d4a68; font: 500 clamp(14px, 1.7vw, 18px) "Dancing Script", cursive; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.polaroid:nth-child(1) { --turn: -8deg; left: 1%; top: 2%; z-index: 3; }
+.polaroid:nth-child(2) { --turn: 7deg; left: 52%; top: 1%; z-index: 3; }
+.polaroid:nth-child(3) { --turn: -2deg; left: 33.5%; top: 39%; width: 33%; z-index: 2; }
+.polaroid:nth-child(4) { --turn: 6deg; left: 1%; top: 53%; }
+.polaroid:nth-child(5) { --turn: -7deg; left: 53%; top: 52%; }
+.polaroid:hover, .polaroid:focus-visible { z-index: 5; transform: rotate(0deg) scale(1.1) translateY(-6px); box-shadow: 0 18px 32px rgba(80, 40, 80, .35); }
+
+/* Love letter */
+.love-letter { color: #573a4c; font: 500 clamp(13px, 1.2vw, 14px)/1.55 "Quicksand", "Poppins", sans-serif; }
+.love-letter h2 { margin: 0 0 8px; color: #c2477a; font: 400 clamp(30px, 3.2vw, 38px)/1.2 "Great Vibes", cursive; text-align: center; text-wrap: balance; }
+.letter-divider { display: flex; align-items: center; gap: 10px; margin: 0 auto 10px; width: 70%; }
+.letter-divider::before, .letter-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d9ab55, transparent); }
+.letter-divider svg { width: 18px; height: 18px; fill: #d9ab55; }
+.love-letter p { margin: 0 0 7px; }
+.letter-recipient, .letter-sender { font: 700 22px "Dancing Script", cursive; color: #8d5bb5; }
+.letter-signature { margin-top: 6px; padding-right: 42px; text-align: right; }
+.letter-signature p { margin: 0; }
+
+/* Hearts and sparkles */
+.floating-hearts, .letter-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.floating-hearts { overflow: hidden; }
+.floating-hearts svg { position: absolute; bottom: -30px; height: auto; opacity: 0; animation: heart-rise linear infinite; }
+.letter-sparkles { z-index: 2; }
+@keyframes heart-rise {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-12deg); }
+  12% { opacity: .85; }
+  50% { transform: translate(18px, -55vh) rotate(12deg); }
+  85% { opacity: .7; }
+  100% { opacity: 0; transform: translate(-8px, -110vh) rotate(-8deg); }
+}
+
+/* Back button */
+.round-back {
+  position: absolute; right: 18px; bottom: 16px; z-index: 3; display: grid; place-items: center;
+  width: 52px; height: 52px; border: 3px solid white; border-radius: 50%; cursor: pointer;
+  background: linear-gradient(135deg, #9a7be0, #625bc0); box-shadow: 0 8px 18px rgba(75, 55, 150, .4);
+  transition: transform .2s;
+}
+.round-back:hover { transform: scale(1.1); }
+.round-back svg { width: 24px; height: 24px; fill: none; stroke: white; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Large photo viewer */
+.lightbox { position: fixed; inset: 0; z-index: 12; display: none; place-items: center; padding: 18px; background: rgba(48, 22, 52, .8); }
+.lightbox.open { display: grid; }
+.lightbox figure { margin: 0; padding: 12px 12px 6px; border-radius: 12px; background: white; text-align: center; animation: pop .25s ease-out; }
+.lightbox img { display: block; width: min(84vw, 68vh, 560px); height: min(84vw, 68vh, 560px); object-fit: contain; }
+.lightbox figcaption { padding-top: 4px; color: #7d4a68; font: 700 24px "Dancing Script", cursive; }
+.lightbox button { position: absolute; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #625bc0; font-size: 28px; line-height: 1; cursor: pointer; }
+#lightboxClose { top: 14px; right: 14px; }
+#lightboxPrev { left: 12px; bottom: 16px; }
+#lightboxNext { right: 12px; bottom: 16px; }
+
+@media (max-width: 760px) {
+  .letter-scroll { padding: 14px 12px 84px; }
+  .letter-card { grid-template-columns: 1fr; gap: 22px; padding: 30px 18px 24px; }
+  .photo-gallery { max-width: 360px; }
+  .love-letter { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-hearts { display: none; }
+  .polaroid, .lightbox figure { transition: none; animation: none; }
+}
